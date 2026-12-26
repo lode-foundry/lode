@@ -1,0 +1,15 @@
+Easy Dataset prompt collection
+Copyright (C) 2025 Easy Dataset Project
+SPDX-License-Identifier: AGPL-3.0-or-later
+Source: https://github.com/ConardLi/easy-dataset/tree/4002b09d9c5726cafb9f61a8d12765cb96a2d94b
+Source metadata: lib/db/custom-prompts.js
+Upstream license and additional terms: LICENSE.txt
+License text: AGPL-3.0.txt (https://www.gnu.org/licenses/agpl-3.0.txt)
+
+2026-12-27 · Lode
+Exported editable prompt text and score anchors to templates.json as a standalone data collection.
+Resolved JavaScript string escapes and aliases without executing upstream code. Metadata and
+variable lists are included for indexing. Helper templates and PDF instructions have additional
+Chinese labels. Score anchors are serialized as JSON. The original IMAGE_ANSWER_PROMPT_EN and
+IMAGE_ANSWER_PROMPT_TR both refer to IMAGE_ANSWER_PROMPT and are retained as provided.
+The data collection is distributed under the same license. No endorsement is implied.
