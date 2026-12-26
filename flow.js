@@ -1,4 +1,14 @@
-const key='lode-flow-v1', s=JSON.parse(localStorage.getItem(key)||'{"step":0}'), steps=['数据接入','数据生产','模型训练','模型评测','资产发布']
+const pid=new URLSearchParams(location.search).get('project')
+const current=projects.find(p=>p.id===pid)
+if(pid!==null){
+ if(!current||!role(current)){ location.replace('platform.html'); throw Error('项目不可访问') }
+ document.querySelector('h1').textContent=current.name
+ document.querySelector('header span').textContent=orgs[org]+' / '+current.name
+ document.querySelector('header a').href='platform.html#'+pid
+ document.querySelector('#hero div').textContent='LODE / '+role(current)
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+}
+const key=current?flowKey(current):'lode-flow-v1', s=JSON.parse(localStorage.getItem(key)||'{"step":0}'), steps=['数据接入','数据生产','模型训练','模型评测','资产发布']
 const $id=id=>document.getElementById(id)
 function h(v){return String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")}
 function save(){localStorage.setItem(key,JSON.stringify(s))}
@@ -88,6 +98,7 @@ function releaseAsset(type){
  s.market??=[]
  if(s.market.some(m=>m.type===type&&m.name===name&&m.model===model&&m.source===source))return toast('此版本已发布')
  s.market.unshift({type,name,demo:true,dataset,model,source,format,params,report,data:type==='数据集'?[sample]:undefined})
+ if(current) localStorage.setItem('lode-market-'+org,JSON.stringify([{...s.market[0],project:current.name},...catalog()]))
  render();toast('已发布到本地演示库')
 }
 render()
