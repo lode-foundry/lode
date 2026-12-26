@@ -90,11 +90,11 @@ function assess() {
       <span>模拟标注回流 · 已审核 ${Object.keys(run.marks).length} / ${rows.length}</span>
     </div>
     ${rows.map(([category,q,ref,out,base],i)=>`
-      <article style="padding:18px 0;border-bottom:1px solid #e4e8ed">
+      <article style="padding:18px 0;border-bottom:1px solid #30334c">
         <strong><span class="tag">${category}</span> ${q}</strong>
         <p>参考答案　${ref}　 /　基础模型　${base}　 /　训练后　<b>${out}</b></p>
         <div class="row">
-          <span style="color:${ref===out?'#177562':'#b34d22'}">${ref===out?'匹配':'不匹配'}</span>
+          <span style="color:${ref===out?'#62e0cb':'#ffad81'}">${ref===out?'匹配':'不匹配'}</span>
           <select style="width:auto" aria-label="第 ${i+1} 题人工审核" onchange="assessmentMark(${i},this.value)">
             <option value="">待审核</option>
             ${['正确','错误'].map(x=>`<option ${run.marks[i]===x?'selected':''}>${x}</option>`).join('')}

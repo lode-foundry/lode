@@ -57,7 +57,7 @@ function training(){
 <button class="primary" ${s.running?'disabled':''}>启动模拟训练 →</button></form>
 <div class="card"><h3>训练监控</h3>${s.running||s.model?`<span class="tag">${s.running?'训练中':'已完成'} · ${s.progress}%</span>
 <p>${h(s.model||s.params.base)} · ${h(s.params.mode)} · LR ${h(s.params.lr)}</p>
-<svg viewBox="0 0 400 160" width="100%">${[20,60,100,140].map(y=>'<path d="M0 '+y+'H400" stroke="#dde7eb"/>').join('')}<polyline points="${[15,42,64,75,99,96,113,119,125,129,138].slice(0,1+s.progress/10).map((y,i)=>i*39+','+y).join(' ')}" fill="none" stroke="#087669" stroke-width="3"/></svg>
+<svg viewBox="0 0 400 160" width="100%">${[20,60,100,140].map(y=>'<path d="M0 '+y+'H400" stroke="#30334c"/>').join('')}<polyline points="${[15,42,64,75,99,96,113,119,125,129,138].slice(0,1+s.progress/10).map((y,i)=>i*39+','+y).join(' ')}" fill="none" stroke="#9891ff" stroke-width="3"/></svg>
 <p>Loss　2.84 → ${[2.84,2.3,1.86,1.64,1.16,1.22,.88,.76,.64,.56,.38][s.progress/10]}</p>
 ${s.running?'正在模拟回收训练指标…':'<p>Eval Loss　0.52 · checkpoint-final</p><button class="primary" onclick="go(3)">评测模型 →</button>'}`:'<p>启动后显示 Loss 曲线、验证损失和模型版本。</p>'}</div></div>`
 }
@@ -90,6 +90,20 @@ function releaseAsset(type){
  s.market.unshift({type,name,demo:true,dataset,model,source,format,params,report,data:type==='数据集'?[sample]:undefined})
  render();toast('已发布到本地演示库')
 }
-$id('wave').innerHTML=Array.from({length:36},(_,i)=>`<path d="M0 ${170+i} C150 ${180-i*4} 180 ${-60+i*6} 320 ${70+i*3} S510 ${-80+i*5} 620 ${45+i*3}" stroke="#64dfbd" opacity=".4" fill="none"/>`).join('')
 render()
 if(s.running)tick()
+
+// A dotted surface with a fading edge keeps the project title readable.
+function drawTerrain(){
+ const lines=[]
+ for(let j=0;j<38;j++){
+   const points=[]
+   for(let x=0;x<=600;x+=4){
+     const y=86+j*2.4+Math.sin(x/66+j*.091)*38+Math.cos(x/41-j*.06)*17-50*Math.exp(-(((x-375)/105)**2))
+     points.push(x+','+y.toFixed(1))
+   }
+   lines.push(`<polyline points="${points.join(' ')}" stroke="url(#hue)" opacity="${.88-j*.015}"/>`)
+ }
+ $id('wave').innerHTML=`<defs><linearGradient id="hue"><stop stop-color="#9276ff" stop-opacity="0"/><stop offset=".44" stop-color="#b091ff"/><stop offset=".8" stop-color="#698bff"/><stop offset="1" stop-color="#62deff"/></linearGradient></defs><g fill="none" stroke-dasharray=".2 5" stroke-linecap="round" stroke-width="1.45">${lines.join('')}</g>`
+}
+drawTerrain()
