@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#182d39;font:14px/1.65 system-ui,sans-serif}
+header,nav,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{background:white;border-bottom:1px solid #dee5e8;padding:14px 5%;gap:24px}
+header strong{color:#08665d;font-size:21px}i{flex:1}
+main{width:min(1120px,92%);margin:28px auto 64px}
+#hero{position:relative;overflow:hidden;background:#103f43;color:#b3e7dd;border-radius:16px;padding:25px 32px;font-size:12px;letter-spacing:1px}
+#hero div,h1{position:relative;overflow-wrap:anywhere}
+#wave{position:absolute;right:0;bottom:0;height:100%}
+h1{color:white;margin:5px 0;font-size:28px}
+nav{margin:18px 0 28px;background:white;border:1px solid #dee5e8;border-radius:12px;padding:6px;gap:4px}
+nav button{flex:1;border:0;padding:13px 5px;font-weight:600}
+nav b{display:inline-block;width:25px;line-height:25px;border-radius:50%;background:#eef2f4;margin-right:10px}
+nav .active,.tag{background:#def5ee;color:#00695b}
+.active b,.primary{background:#087669;color:white;border-color:#087669}
+button,input,select,textarea{font:inherit;border:1px solid #cfdadd;border-radius:8px;background:white;color:inherit;padding:9px 14px;max-width:100%}
+button,a{cursor:pointer;text-decoration:none;color:#155e59}
+button:hover{background:#e5f2ef;color:#07554c}
+button:disabled{opacity:.5;cursor:default}
+input:not([type=radio],[type=checkbox]),select,textarea{width:100%;display:block;margin:6px 0 15px}
+label,small,p,header span{color:#586d78}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:white;border:1px solid #dee5e8;border-radius:14px;padding:24px;margin-bottom:16px;overflow-wrap:anywhere;min-width:0}
+h2,h3{margin:0 0 16px}h3{font-size:17px}
+.tag{display:inline-block;padding:3px 10px;border-radius:6px;font-size:12px}
+pre,.box{background:#f3f7f8;padding:16px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}
+aside{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#163840;color:white;padding:12px 24px;border-radius:9px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid #eee}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header span,nav b{display:none}nav{flex-wrap:wrap}nav button{font-size:12px}#wave{opacity:.3}.card{padding:15px;overflow:auto}header{gap:8px}}
